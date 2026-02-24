@@ -7,3 +7,17 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+require 'faker'
+
+# Clear existing articles
+Article.destroy_all
+
+# Generate 10 fake articles
+10.times do
+  Article.create!(
+    title: Faker::Lorem.sentence(word_count: 5).chomp('.'),
+    content: Faker::Lorem.paragraphs(number: 3).join("\n\n")
+  )
+end
+
+puts "✅ #{Article.count} articles created successfully!"
